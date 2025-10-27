@@ -1,0 +1,1215 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Dispatcher" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=Studio.Generated.TypedDataTable10" xmlns:sd1="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.MicrosoftOffice365.Activities.Enums;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umas="clr-namespace:UiPath.MicrosoftOffice365.Activities.Sharepoint;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umase="clr-namespace:UiPath.MicrosoftOffice365.Activities.Sharepoint.Enums;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umasf="clr-namespace:UiPath.MicrosoftOffice365.Activities.Sharepoint.Filters;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umasm="clr-namespace:UiPath.MicrosoftOffice365.Activities.Sharepoint.Models;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umsm="clr-namespace:UiPath.MicrosoftOffice365.Sharepoint.Models;assembly=UiPath.MicrosoftOffice365" xmlns:umsmc="clr-namespace:UiPath.MicrosoftOffice365.Sharepoint.Models.Columns;assembly=UiPath.MicrosoftOffice365" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_boolClearQueue" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_strOutput" Type="InArgument(x:String)" />
+    <x:Property Name="in_strOrchestratorQueueName" Type="InArgument(x:String)" />
+    <x:Property Name="in_strOrchestratorQueueFolder" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Dispatcher.in_strOutput>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Dispatcher.in_strOutput>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>2724,1918</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Dispatcher_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Sharepoint.Models</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Sharepoint.Models.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Sharepoint.Contracts.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint.Enums</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.CSV</x:String>
+      <x:String>UiPath.CSV.Activities</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>UiPath.Core.Activities.Orchestrator</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable2</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable3</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable5</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable6</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable7</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable8</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow2</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable2</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable3</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable3</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable10</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1890,3251" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strInputCSV" />
+      <Variable x:TypeArguments="sd1:DataTable" Name="dtInput" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch sap2010:Annotation.AnnotationText="Tenta obter dados da lista de sharepoint. Em caso de erro, vai obter ao csv na pasta de rede" DisplayName="Obtém dados" sap:VirtualizedContainerService.HintSize="518,815" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Sharepoint" sap:VirtualizedContainerService.HintSize="416,513" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <umas:GetListItemsConnections x:TypeArguments="sd:DataTable10" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" ItemIds="{x:Null}" ItemIdsList="{x:Null}" ListNameOrId="{x:Null}" QueryFilter="{x:Null}" SiteUrl="{x:Null}" AuthScopesInvalid="False" BrowserListFriendlyName="Clientes" BrowserListId="d26bd138-f346-4897-b7e2-7e46f7ba745c" BrowserSiteUrl="dnsbppt.sharepoint.com,63d2af9a-fd55-443a-b497-23a0ec7b48a7,9daa4588-e07a-416a-b1ac-f8990895dbff" ConnectionId="405bd838-df31-4e03-a53a-db1c98eb8156" DisplayName="Get List Items" FilterSelectionMode="ConditionBuilder" sap:VirtualizedContainerService.HintSize="382,289" sap2010:WorkflowViewState.IdRef="GetListItemsConnections`1_1" ItemIdsInputMode="Existing" ItemSelectionMode="Browse" Result="[dtInput]" UseConnectionService="True" WorkById="False">
+            <umas:GetListItemsConnections.AllColumns>
+              <x:Array Type="umsm:Office365SharepointListColumnSlim">
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Título" Guid="fa564e0f-0c70-4ab9-b863-0177e6ddd247" Hidden="False" IsRequired="False" Name="Title" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="ID de Recurso de Conformidade" Guid="3a6b296c-3f50-445c-a13f-9c679ea9dda3" Hidden="False" IsRequired="False" Name="ComplianceAssetId" ReadOnly="True" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="id_Cliente" Guid="36ca917d-3eef-472b-9beb-89ba7478530b" Hidden="False" IsRequired="False" Name="id_Cliente" ReadOnly="False" Type="Number">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Cliente" Guid="3970e5aa-2c9c-46c8-8d58-09f18e7130a8" Hidden="False" IsRequired="True" Name="Cliente" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Morada" Guid="b8916b1a-9d9d-4426-a8e0-30774c198849" Hidden="False" IsRequired="False" Name="Morada" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Cod_Postal" Guid="7657736d-aac6-44dc-8798-6f0883066192" Hidden="False" IsRequired="False" Name="Cod_Postal" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Localidade" Guid="e8fcf02c-c693-4d5b-97ac-b10ee83438d2" Hidden="False" IsRequired="False" Name="Localidade" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Local_de_trabalho" Guid="46a038a0-21fc-4315-8260-ce08848a168b" Hidden="False" IsRequired="False" Name="Local_de_trabalho" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>Cliente</x:String>
+                          <x:String>DNS</x:String>
+                          <x:String>Misto</x:String>
+                          <x:String>Teletrabalho</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Distrito" Guid="c01dc497-df19-4b46-828b-9c3008275d1a" Hidden="False" IsRequired="False" Name="Distrito" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Nome_Parceiro" Guid="f9d35581-0d35-4822-92e2-01151b53a234" Hidden="False" IsRequired="False" Name="Nome_Parceiro" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_Comunicacoes" Guid="7de05115-94ba-42ce-95d4-d7e4bd95b42c" Hidden="False" IsRequired="False" Name="Email_Comunicacoes" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_para_elementos_contabilisticos" Guid="f834b6dd-f3a9-47d2-912b-59d3bf324925" Hidden="False" IsRequired="False" Name="Email_para_elementos_contabilist" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_para_envio_de_faturacao" Guid="46873036-a18b-4bf9-9a6a-ba0920d2620a" Hidden="False" IsRequired="False" Name="Email_para_envio_de_faturacao" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_Salarios" Guid="180cc527-124e-455d-ac7e-6d695aa7b4be" Hidden="False" IsRequired="False" Name="Email_Salarios" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_para_impostos" Guid="8e13616a-34af-4fcc-a117-f5b8b8d903e6" Hidden="False" IsRequired="False" Name="Email_para_impostos" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Data_de_entrada" Guid="36d62b5d-f2c5-4b38-8a99-c742645c0ca1" Hidden="False" IsRequired="False" Name="Data_de_entrada" ReadOnly="False" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Data_de_inicio_de_funcoes" Guid="a3b08a29-f6e8-4465-acfb-565549eee240" Hidden="False" IsRequired="False" Name="Data_de_inicio_de_funcoes" ReadOnly="False" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Telefone" Guid="40457ee8-f24c-445b-9733-cd4eab97e62e" Hidden="False" IsRequired="False" Name="Telefone" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Lingua" Guid="81b70962-715f-4a9b-a187-73321fe22b52" Hidden="False" IsRequired="False" Name="Lingua" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="8">
+                          <x:String>Português</x:String>
+                          <x:String>Espanhol</x:String>
+                          <x:String>Inglês</x:String>
+                          <x:String>Francês</x:String>
+                          <x:String>Outra</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Nome_de_Contacto_e_Titulo" Guid="40d54401-3ab1-4686-bd0f-1c00dd463ab4" Hidden="False" IsRequired="False" Name="Nome_de_Contacto_e_Titulo" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Telemovel" Guid="fd163942-2b1c-4bdf-ab18-dad1237d0f22" Hidden="False" IsRequired="False" Name="Telemovel" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Título" Guid="bc91a437-52e7-49e1-8c4e-4698904b2b6d" Hidden="False" IsRequired="False" Name="LinkTitleNoMenu" ReadOnly="True" Type="DefaultValue">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Nome_Toc" Guid="82642ec8-ef9b-478f-acf9-31f7d45fbc31" Hidden="False" IsRequired="False" Name="LinkTitle" ReadOnly="True" Type="DefaultValue">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Telemovel_para_WhatsApp" Guid="664131b1-76a0-4a36-a54b-a4fdd207ac5a" Hidden="False" IsRequired="False" Name="Telemovel_para_WhatsApp" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Atividade_Principal" Guid="9d30ad8c-fa1d-42e1-a20e-c37c9e3c4cd0" Hidden="False" IsRequired="False" Name="Atividade_Principal" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="CAES" Guid="36f6186a-07f6-4271-862a-011e31597f25" Hidden="False" IsRequired="False" Name="CAES" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Observacoes" Guid="078d94a6-460d-4236-972c-f20c5a2a5868" Hidden="False" IsRequired="False" Name="Observacoes" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="N_Contribuinte" Guid="4f06494c-afa9-4eb5-b208-351ef4537ada" Hidden="False" IsRequired="True" Name="N_Contribuinte" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Senha_Financas" Guid="291a8ca8-db32-49c4-b9b0-259145f13314" Hidden="False" IsRequired="False" Name="Senha_Financas" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="NISS" Guid="a1b35c0a-923f-47b8-99da-1568d155d339" Hidden="False" IsRequired="False" Name="NISS" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Senha_Seg_Social" Guid="0476ff3f-34d5-412f-8bba-931959cb8b8e" Hidden="False" IsRequired="False" Name="Senha_Seg_Social" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Certidao_Permanente" Guid="ee93771e-a1fd-48bf-bbf0-5673bed64471" Hidden="False" IsRequired="False" Name="Certidao_Permanente" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="RCBE" Guid="d755ddde-a9ee-484c-95eb-f93f5bd5693b" Hidden="False" IsRequired="False" Name="RCBE" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Login_Via_CTT" Guid="40bb8386-42dd-4b6a-872c-26e620b62a28" Hidden="False" IsRequired="False" Name="Login_Via_CTT" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Senha_Via_CTT" Guid="ed4cd9ae-84ed-4915-ae6d-6ee8d948712f" Hidden="False" IsRequired="False" Name="Senha_Via_CTT" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="CC_N" Guid="1ef9b03b-d6c5-421f-ab37-65987e82edca" Hidden="False" IsRequired="False" Name="CC_N" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="CC_NIF" Guid="3eb8e9b0-63a1-4930-a2c3-10a4dadd097e" Hidden="False" IsRequired="False" Name="CC_NIF" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="NIF_Rep_Legal" Guid="672734c1-88e8-4623-af0d-76326cf1aff0" Hidden="False" IsRequired="False" Name="NIF_Rep_Legal" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Tipo_Cliente" Guid="bbb5a6e3-4372-4b5f-b68e-164bd5c2a2ce" Hidden="False" IsRequired="False" Name="Tipo_Cliente" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>Empresarial</x:String>
+                          <x:String>ENI</x:String>
+                          <x:String>Particular</x:String>
+                          <x:String>VAT</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Regime_IVA" Guid="de82ef6f-a246-41fe-b853-4d6a502ce51d" Hidden="False" IsRequired="False" Name="Regime_IVA" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Data_de_Equadramento" Guid="bfd035cc-de71-4edd-a2d7-3981ce641455" Hidden="False" IsRequired="False" Name="Data_de_Equadramento" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Cessacao_IVA" Guid="d57bcfce-f0f6-49fb-94e0-0394b571f587" Hidden="False" IsRequired="False" Name="Cessacao_IVA" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Data_de_Cessacao_IVA" Guid="8419afa1-c23c-4599-a9fb-aee7c25cd354" Hidden="False" IsRequired="False" Name="Data_de_Cessacao_IVA" ReadOnly="False" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Regimes_Gerais" Guid="878a2321-76cc-4994-9e1b-3992bbd3b1bb" Hidden="False" IsRequired="False" Name="Regimes_Gerais" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Inicio_de_Atividade" Guid="6914c609-47fc-4845-b162-0e7c1138d8d1" Hidden="False" IsRequired="False" Name="Inicio_de_Atividade" ReadOnly="False" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Data_de_Cessacao_Geral" Guid="5a55fdfb-c725-479c-a274-eff4d23db234" Hidden="False" IsRequired="False" Name="Data_de_Cessacao_Geral" ReadOnly="False" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Servico" Guid="a96f684f-f686-44e7-a331-4bbd26c1298e" Hidden="False" IsRequired="False" Name="Servico" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="False" MultiSelect="True">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>Contabilidade</x:String>
+                          <x:String>Admin</x:String>
+                          <x:String>Faturação</x:String>
+                          <x:String>RH</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Estado" Guid="02beec84-b013-435b-bb09-aa26f90b185d" Hidden="False" IsRequired="True" Name="Estado" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="8">
+                          <x:String>Ativo</x:String>
+                          <x:String>Cliente de Saída</x:String>
+                          <x:String>New</x:String>
+                          <x:String>Cessado IVA</x:String>
+                          <x:String>Suspenso</x:String>
+                          <x:String>Inativo</x:String>
+                          <x:String>Outsourcing</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Motivo_de_Saida" Guid="dbad83f5-6098-4e35-a98a-c331e3416547" Hidden="False" IsRequired="False" Name="Motivo_de_Saida" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Data_de_saida" Guid="14e42016-ccfe-46dc-90e6-def4ac9de1ac" Hidden="False" IsRequired="False" Name="Data_de_saida" ReadOnly="False" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Letra" Guid="4596385e-4deb-4bb5-8497-6d7be55a9c7b" Hidden="False" IsRequired="False" Name="Letra" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="False" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="16">
+                          <x:String>A</x:String>
+                          <x:String>B</x:String>
+                          <x:String>C</x:String>
+                          <x:String>D</x:String>
+                          <x:String>E</x:String>
+                          <x:String>F</x:String>
+                          <x:String>G</x:String>
+                          <x:String>R</x:String>
+                          <x:String>S</x:String>
+                          <x:String>S1</x:String>
+                          <x:String>S2</x:String>
+                          <x:String>U</x:String>
+                          <x:String>V</x:String>
+                          <x:String>Y</x:String>
+                          <x:String>Z</x:String>
+                          <x:String>Por Definir</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Avenca" Guid="6da36dc2-9b88-49fc-992f-3c6e29a1bcd9" Hidden="False" IsRequired="False" Name="Avenca" ReadOnly="False" Type="Number">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Grupo" Guid="3faa577a-6843-481d-a6de-e0053e75af7a" Hidden="False" IsRequired="False" Name="Grupo" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Programa_de_faturacao_Utilizado" Guid="d6045f3c-e4ef-47f9-814d-7d67771ee2c5" Hidden="False" IsRequired="False" Name="Programa_de_faturacao_Utilizado" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Forma_de_entrega_documentacao" Guid="6c3bd148-cd6b-487d-b81e-192232d1da71" Hidden="False" IsRequired="False" Name="Forma_de_entrega_documentacao" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Forma_de_entrega_extratos" Guid="9abfe0a8-4a2b-4a75-85f9-a798814cd222" Hidden="False" IsRequired="False" Name="Forma_de_entrega_extratos" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Cumprir_Obrigacoes" Guid="d122d315-6cd4-430e-8c9d-394c77c1aa6b" Hidden="False" IsRequired="False" Name="Cumprir_Obrigacoes" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="IES" Guid="c14f13df-fefa-479b-b72e-0f32f5dfc147" Hidden="False" IsRequired="False" Name="IES" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="MOD22" Guid="168fc46d-774e-4362-8ae6-cd3a5b24064d" Hidden="False" IsRequired="False" Name="_x004d_OD22" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="MOD10" Guid="94bc8576-63f4-432a-ac75-a66b824eb699" Hidden="False" IsRequired="False" Name="_x004d_OD10" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="SLA_M" Guid="1610f7d7-30ec-4c26-8038-5d7db090fdd3" Hidden="False" IsRequired="False" Name="SLA_M" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="SLA_T" Guid="64ac5980-c795-4e3a-9aef-6b1f9b803e5f" Hidden="False" IsRequired="False" Name="SLA_T" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="IVA_M" Guid="b198c028-3627-4577-b35f-241d17b380c0" Hidden="False" IsRequired="False" Name="IVA_M" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="IVA_T" Guid="d2de30a5-af2f-49e8-81f6-a52608cf77d5" Hidden="False" IsRequired="False" Name="IVA_T" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="PPC" Guid="da101f26-059c-4983-b5a7-68cf0b5ad1a4" Hidden="False" IsRequired="False" Name="PPC" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Inventario" Guid="cdab3adb-0eba-433a-823a-d5a687b72c0f" Hidden="False" IsRequired="False" Name="Inventario" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Chefe_de_equipa" Guid="682ab6f3-08ee-4fb6-8813-274d79ef5c5c" Hidden="False" IsRequired="False" Name="Chefe_de_equipa" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Tecnico" Guid="2384a698-21bb-4ac2-8de2-9c34e4984909" Hidden="False" IsRequired="False" Name="Tecnico" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Tecnico_de_Apoio" Guid="7ef50c40-b2e8-427a-be56-a926c79e365a" Hidden="False" IsRequired="False" Name="Tecnico_de_Apoio" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Programa_Contabilidade_Utilizado" Guid="314125ab-3bef-417f-939b-4a67bbf9bf1b" Hidden="False" IsRequired="False" Name="Programa_Contabilidade_Utilizado" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Gestora_de_Cliente" Guid="85e85a6d-19de-498a-b9c1-ffe90406ede9" Hidden="False" IsRequired="False" Name="Gestora_de_Cliente" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="TOC_Online" Guid="f136b704-b08a-468b-8abd-f8faa3388c2c" Hidden="False" IsRequired="False" Name="TOC_Online" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Arquivo_Digital" Guid="f5d484a7-894c-4323-a668-275df1d7c43b" Hidden="False" IsRequired="False" Name="Arquivo_Digital" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Paga_Arquivo_Digital_S_N" Guid="8d9c5fc5-f398-48bc-a916-808a1950f700" Hidden="False" IsRequired="False" Name="Paga_Arquivo_Digital_S_N" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_NC" Guid="10e13bc1-8963-4fac-bd3f-f5b03d735b85" Hidden="False" IsRequired="False" Name="Email_NC" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Processamento_salarios" Guid="5d296ac5-8b8a-4124-aa0a-644e7f5ae46e" Hidden="False" IsRequired="False" Name="Processamento_salarios" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="KMS" Guid="304f5ab2-7075-432e-b7d6-31ea3af4db0e" Hidden="False" IsRequired="False" Name="Kms_S_N" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Ticket_Infancia_Educacao" Guid="440a477f-7266-4d18-bcd5-89be6f5300e3" Hidden="False" IsRequired="False" Name="Ticket_infancia_educacao_S_N" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="N_Funcionarios" Guid="03274c13-3fb2-4408-92fa-ae632bd3d921" Hidden="False" IsRequired="False" Name="N_Funcionarios" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Mapa_Seguradora" Guid="244a5ce0-e1dc-49fe-9f0a-563b94c1b552" Hidden="False" IsRequired="False" Name="Mapa_seguradora_S_N" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Data_de_processamento" Guid="817f1acc-4a99-4370-9902-f07bfee78a9b" Hidden="False" IsRequired="False" Name="Data_de_processamento" ReadOnly="False" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Programa_de_Processamento" Guid="f1fe65b4-7bf4-4a7d-9014-00af904f8bab" Hidden="False" IsRequired="False" Name="Programa_de_Processamento" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="8">
+                          <x:String>CLOUD</x:String>
+                          <x:String>PHC</x:String>
+                          <x:String>PRIMAVERA CLIENTE</x:String>
+                          <x:String>TOCONLINE</x:String>
+                          <x:String>NÃO INFORMADO</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Gestor_RH" Guid="48cb2276-584d-4c0c-90c3-690c89a1da4e" Hidden="False" IsRequired="False" Name="Gestor_RH" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Mes_do_ultimo_processamento_RH" Guid="28bbf2ad-7463-4334-ba04-0548f588263c" Hidden="False" IsRequired="False" Name="Mes_do_ultimo_processamento_RH" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Livro_Atas" Guid="dff9d1d2-ae6e-4274-8fd3-ff1d3b595d8e" Hidden="False" IsRequired="False" Name="Livro_Atas" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="False" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>Sim</x:String>
+                          <x:String>Não</x:String>
+                          <x:String>NA</x:String>
+                          <x:String>Sim/Alsigenova</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Vencimentos_MOE" Guid="605d0063-a2ab-4875-870e-82e6da46db2e" Hidden="False" IsRequired="False" Name="Vencimentos_MOE" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="DT_SS" Guid="c4edb14d-daac-41cc-9f55-cc2ede296d34" Hidden="False" IsRequired="False" Name="DT_SS" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>True</x:String>
+                          <x:String>False</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="User_IEFP" Guid="97a86704-2dbc-4350-b22c-c723a7b34d88" Hidden="False" IsRequired="False" Name="User_IEFP" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Senha_IEFP" Guid="e5997eab-11a8-4054-82c5-0704ae09c02d" Hidden="False" IsRequired="False" Name="Senha_IEFP" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Validar_Dados" Guid="06861797-7f6f-490b-85ea-9e4755837894" Hidden="False" IsRequired="False" Name="Validar_Dados" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Updade_Realizado" Guid="2b421c9c-3b97-4103-8d47-a0277426b61c" Hidden="False" IsRequired="False" Name="Updade_Realizado" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Senha_RU" Guid="2d19a82a-9e62-4bd6-9687-aa731dabb11d" Hidden="False" IsRequired="False" Name="Senha_RU" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Senha_Lapmei" Guid="bacbece0-102a-40da-ae6b-65a4105acff4" Hidden="False" IsRequired="False" Name="Senha_Lapmei" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Observação_Técnica" Guid="dd5b028c-c98f-4ebf-839c-41ecd1ed042e" Hidden="False" IsRequired="False" Name="Observa_x00e7__x00e3_oT_x00e9_cn" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_Tecnico" Guid="0da7fc44-f9d8-41f6-8199-825c0bb5b43c" Hidden="False" IsRequired="False" Name="Email_Tecnico" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_ChefeEquipa" Guid="796d1217-6a73-42c9-b5b9-4963b273a423" Hidden="False" IsRequired="False" Name="Email_ChefeEquipa" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" DisplayName="Tecnico_Claims" Guid="6ad89c6d-34ee-4fe3-9c16-ecc4152ad7e0" Hidden="False" IsRequired="False" LookupListId="__PERSON_OR_GROUP__" Name="T_x00e9_cnico" ReadOnly="False" Type="PersonOrGroup">
+                  <umsm:Office365SharepointListColumnSlim.PersonOrGroup>
+                    <umsmc:PersonOrGroupColumnMetadata ChooseFromType="peopleOnly" MultiSelect="False" />
+                  </umsm:Office365SharepointListColumnSlim.PersonOrGroup>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" DisplayName="ChefeEquipa_Claims" Guid="ee7c6783-0056-410f-a9a0-647e9119e05f" Hidden="False" IsRequired="False" LookupListId="__PERSON_OR_GROUP__" Name="ChefeEquipa" ReadOnly="False" Type="PersonOrGroup">
+                  <umsm:Office365SharepointListColumnSlim.PersonOrGroup>
+                    <umsmc:PersonOrGroupColumnMetadata ChooseFromType="peopleOnly" MultiSelect="False" />
+                  </umsm:Office365SharepointListColumnSlim.PersonOrGroup>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="ID_Filter" Guid="abf730d0-d4a9-4c1c-a37d-1a58aa434b4c" Hidden="False" IsRequired="False" Name="ID_Filter" ReadOnly="False" Type="Number">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Envio SMS alerta impostos (Mês Corrente)" Guid="ec0fb004-cba5-47f9-9a8a-f1697b78df7c" Hidden="False" IsRequired="False" Name="SMS_Impostos" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>Sim</x:String>
+                          <x:String>Não</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Envio SMS alerta pagamento IVA Mensal (Mês Corrente)" Guid="1e662a9b-ac3d-4915-8c7f-4d846b9110d4" Hidden="False" IsRequired="False" Name="SMS_IVAMensal" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>Sim</x:String>
+                          <x:String>Não</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Envio SMS alerta pagamento IVA Trimestral (Mês Corrente)" Guid="42ae6b8b-baed-4be7-8fff-b2c57fcd12aa" Hidden="False" IsRequired="False" Name="SMS_IVATrimestral" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>Sim</x:String>
+                          <x:String>Não</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Envio SMS de alerta de pagamento de IRC (Mês Corrente)" Guid="56984bef-893d-49fc-8f05-f9a1099adbda" Hidden="False" IsRequired="False" Name="SMS_IRC" ReadOnly="False" Type="Choice">
+                  <umsm:Office365SharepointListColumnSlim.Choice>
+                    <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                      <umsmc:ChoiceColumnMetadata.Choices>
+                        <scg:List x:TypeArguments="x:String" Capacity="4">
+                          <x:String>Sim</x:String>
+                          <x:String>Não</x:String>
+                        </scg:List>
+                      </umsmc:ChoiceColumnMetadata.Choices>
+                    </umsmc:ChoiceColumnMetadata>
+                  </umsm:Office365SharepointListColumnSlim.Choice>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="RPA_PWD" Guid="9e94985b-b6aa-4baa-b733-24adfe888d21" Hidden="False" IsRequired="False" Name="RPA_PWD" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Log" Guid="4b1f1956-0f47-4b1a-a510-c59b89388bad" Hidden="False" IsRequired="False" Name="Log" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="IRS Incluido" Guid="524c8222-fa92-4ad8-a37d-68040db62c52" Hidden="False" IsRequired="False" Name="IRSIncluido" ReadOnly="False" Type="Boolean">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="ID" Guid="1d22ea11-1e32-424e-89ab-9fedbadb6ce1" Hidden="False" IsRequired="False" Name="ID" ReadOnly="True" Type="DefaultValue">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Tipo de Conteúdo" Guid="c042a256-787d-4a6f-8a8a-cf6ab767f12d" Hidden="False" IsRequired="False" Name="ContentType" ReadOnly="False" Type="DefaultValue">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Modificado" Guid="28cf69c5-fa48-462a-b5cd-27b6f9d2bd5f" Hidden="False" IsRequired="False" Name="Modified" ReadOnly="True" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Criado" Guid="8c06beca-0777-48f7-91c7-6da68bc07b69" Hidden="False" IsRequired="False" Name="Created" ReadOnly="True" Type="DateTime">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" DisplayName="Criado por" Guid="1df5e554-ec7e-46a6-901d-d85a3881cb18" Hidden="False" IsRequired="False" LookupListId="__PERSON_OR_GROUP__" Name="Author" ReadOnly="True" Type="PersonOrGroup">
+                  <umsm:Office365SharepointListColumnSlim.PersonOrGroup>
+                    <umsmc:PersonOrGroupColumnMetadata ChooseFromType="peopleAndGroups" MultiSelect="False" />
+                  </umsm:Office365SharepointListColumnSlim.PersonOrGroup>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" DisplayName="Modificado por" Guid="d31655d1-1d5b-4511-95a1-7a09e9b75bf2" Hidden="False" IsRequired="False" LookupListId="__PERSON_OR_GROUP__" Name="Editor" ReadOnly="True" Type="PersonOrGroup">
+                  <umsm:Office365SharepointListColumnSlim.PersonOrGroup>
+                    <umsmc:PersonOrGroupColumnMetadata ChooseFromType="peopleAndGroups" MultiSelect="False" />
+                  </umsm:Office365SharepointListColumnSlim.PersonOrGroup>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Anexos" Guid="67df98f4-9dec-48ff-a553-29bece9c5bf4" Hidden="False" IsRequired="False" Name="Attachments" ReadOnly="False" Type="DefaultValue">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Editar" Guid="503f1caa-358e-4918-9094-4a2cdc4bc034" Hidden="False" IsRequired="False" Name="Edit" ReadOnly="True" Type="DefaultValue">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Tipo" Guid="081c6e4c-5c14-4f20-b23e-1a71ceb6a67c" Hidden="False" IsRequired="False" Name="DocIcon" ReadOnly="True" Type="DefaultValue">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Contagem de Itens Subordinados" Guid="b824e17e-a1b3-426e-aecf-f0184d900485" Hidden="False" IsRequired="False" LookupListId="" Name="ItemChildCount" ReadOnly="True" Type="Lookup">
+                  <umsm:Office365SharepointListColumnSlim.LookupColumn>
+                    <umsmc:LookupColumnMetadata ColumnName="ItemChildCount" MultiSelect="False" />
+                  </umsm:Office365SharepointListColumnSlim.LookupColumn>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Contagem de Subordinados da Pasta" Guid="960ff01f-2b6d-4f1b-9c3f-e19ad8927341" Hidden="False" IsRequired="False" LookupListId="" Name="FolderChildCount" ReadOnly="True" Type="Lookup">
+                  <umsm:Office365SharepointListColumnSlim.LookupColumn>
+                    <umsmc:LookupColumnMetadata ColumnName="FolderChildCount" MultiSelect="False" />
+                  </umsm:Office365SharepointListColumnSlim.LookupColumn>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Aplicação Criada Por" Guid="6bfaba20-36bf-44b5-a1b2-eb6346d49716" Hidden="False" IsRequired="False" LookupListId="AppPrincipals" Name="AppAuthor" ReadOnly="True" Type="Lookup">
+                  <umsm:Office365SharepointListColumnSlim.LookupColumn>
+                    <umsmc:LookupColumnMetadata ColumnName="Title" MultiSelect="False" />
+                  </umsm:Office365SharepointListColumnSlim.LookupColumn>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Aplicação Modificada Por" Guid="e08400f3-c779-4ed2-a18c-ab7f34caa318" Hidden="False" IsRequired="False" LookupListId="AppPrincipals" Name="AppEditor" ReadOnly="True" Type="Lookup">
+                  <umsm:Office365SharepointListColumnSlim.LookupColumn>
+                    <umsmc:LookupColumnMetadata ColumnName="Title" MultiSelect="False" />
+                  </umsm:Office365SharepointListColumnSlim.LookupColumn>
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+              </x:Array>
+            </umas:GetListItemsConnections.AllColumns>
+            <umas:GetListItemsConnections.ColumnsToRetrieve>
+              <x:Array Type="umsm:Office365SharepointListColumnSlim">
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Cliente" Guid="3970e5aa-2c9c-46c8-8d58-09f18e7130a8" Hidden="False" IsRequired="True" Name="Cliente" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_Comunicacoes" Guid="7de05115-94ba-42ce-95d4-d7e4bd95b42c" Hidden="False" IsRequired="False" Name="Email_Comunicacoes" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Email_para_impostos" Guid="8e13616a-34af-4fcc-a117-f5b8b8d903e6" Hidden="False" IsRequired="False" Name="Email_para_impostos" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="N_Contribuinte" Guid="4f06494c-afa9-4eb5-b208-351ef4537ada" Hidden="False" IsRequired="True" Name="N_Contribuinte" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+                <umsm:Office365SharepointListColumnSlim Choice="{x:Null}" ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Senha_Financas" Guid="291a8ca8-db32-49c4-b9b0-259145f13314" Hidden="False" IsRequired="False" Name="Senha_Financas" ReadOnly="False" Type="Text">
+                  <umsm:Office365SharepointListColumnSlim.Sample>
+                    <umsm:ColumnSample Value="{x:Null}" />
+                  </umsm:Office365SharepointListColumnSlim.Sample>
+                </umsm:Office365SharepointListColumnSlim>
+              </x:Array>
+            </umas:GetListItemsConnections.ColumnsToRetrieve>
+            <umas:GetListItemsConnections.Filter>
+              <umasf:ColumnFilterCollection LogicalOperator="And">
+                <umasf:ColumnFilterCollection.Filters>
+                  <umasf:ColumnFilter BooleanValue="{x:Null}" DateValue="{x:Null}" NumberValue="{x:Null}" BooleanOperator="NotEqual" DateOperator="NewerThan" NumberOperator="Equals" StringOperator="NotEqual" StringValue="Inativo">
+                    <umasf:ColumnFilter.Criteria>
+                      <umsm:Office365SharepointListColumnSlim ColumnGroup="{x:Null}" LookupColumn="{x:Null}" LookupListId="{x:Null}" PersonOrGroup="{x:Null}" DisplayName="Estado" Guid="02beec84-b013-435b-bb09-aa26f90b185d" Hidden="False" IsRequired="True" Name="Estado" ReadOnly="False" Type="Choice">
+                        <umsm:Office365SharepointListColumnSlim.Choice>
+                          <umsmc:ChoiceColumnMetadata AllowTextEntry="True" MultiSelect="False">
+                            <umsmc:ChoiceColumnMetadata.Choices>
+                              <scg:List x:TypeArguments="x:String" Capacity="8">
+                                <x:String>Ativo</x:String>
+                                <x:String>Cliente de Saída</x:String>
+                                <x:String>New</x:String>
+                                <x:String>Cessado IVA</x:String>
+                                <x:String>Suspenso</x:String>
+                                <x:String>Inativo</x:String>
+                                <x:String>Outsourcing</x:String>
+                              </scg:List>
+                            </umsmc:ChoiceColumnMetadata.Choices>
+                          </umsmc:ChoiceColumnMetadata>
+                        </umsm:Office365SharepointListColumnSlim.Choice>
+                        <umsm:Office365SharepointListColumnSlim.Sample>
+                          <umsm:ColumnSample Value="{x:Null}" />
+                        </umsm:Office365SharepointListColumnSlim.Sample>
+                      </umsm:Office365SharepointListColumnSlim>
+                    </umasf:ColumnFilter.Criteria>
+                  </umasf:ColumnFilter>
+                </umasf:ColumnFilterCollection.Filters>
+              </umasf:ColumnFilterCollection>
+            </umas:GetListItemsConnections.Filter>
+            <umas:GetListItemsConnections.FilterSelectionBackup>
+              <usau:BackupSlot x:TypeArguments="umase:ListItemFilterMode" StoredValue="ConditionBuilder">
+                <usau:BackupSlot.BackupValues>
+                  <scg:Dictionary x:TypeArguments="umase:ListItemFilterMode, scg:List(x:Object)" />
+                </usau:BackupSlot.BackupValues>
+              </usau:BackupSlot>
+            </umas:GetListItemsConnections.FilterSelectionBackup>
+            <umas:GetListItemsConnections.ItemIdsInputModeBackup>
+              <usau:BackupSlot x:TypeArguments="umae:CollectionInputMode" StoredValue="{x:Null}">
+                <usau:BackupSlot.BackupValues>
+                  <scg:Dictionary x:TypeArguments="umae:CollectionInputMode, scg:List(x:Object)" />
+                </usau:BackupSlot.BackupValues>
+              </usau:BackupSlot>
+            </umas:GetListItemsConnections.ItemIdsInputModeBackup>
+            <umas:GetListItemsConnections.ListArgument>
+              <umasm:ListArgument Backup="{x:Reference __ReferenceID0}" ConnectionDescriptor="{x:Null}" ManualEntryListNameOrId="{x:Null}" ManualEntrySiteUrl="{x:Null}" BrowserListFriendlyName="Clientes" BrowserListId="d26bd138-f346-4897-b7e2-7e46f7ba745c" BrowserSiteUrl="dnsbppt.sharepoint.com,63d2af9a-fd55-443a-b497-23a0ec7b48a7,9daa4588-e07a-416a-b1ac-f8990895dbff" ConnectionKey="fb174623-b203-4767-88db-82526a8d1b64" ItemSelectionMode="Browse" />
+            </umas:GetListItemsConnections.ListArgument>
+            <umas:GetListItemsConnections.ListItemBackup>
+              <usau:BackupSlot x:TypeArguments="umase:ItemSelectionMode" x:Name="__ReferenceID0" StoredValue="Browse">
+                <usau:BackupSlot.BackupValues>
+                  <scg:Dictionary x:TypeArguments="umase:ItemSelectionMode, scg:List(x:Object)" />
+                </usau:BackupSlot.BackupValues>
+              </usau:BackupSlot>
+            </umas:GetListItemsConnections.ListItemBackup>
+          </umas:GetListItemsConnections>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,164" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[String.Format(&quot;Obtidos {0} items do sharepoint&quot;,dtInput.Rows.Count.ToString)]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:LogMessage>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="420,22" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Throw Exception="[New Exception(&quot;Não foi possível acessar a lista do Sharepoint&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_3" />
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <If Condition="[in_boolClearQueue]" DisplayName="Limpa queue caso necessário" sap:VirtualizedContainerService.HintSize="518,1325" sap2010:WorkflowViewState.IdRef="If_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,1066" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="scg:IEnumerable(ui:QueueItem)" Name="enumQueueItems" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,173" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Deleting old items from queue&quot;]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:LogMessage>
+          <ui:GetQueueItems Duration="{x:Null}" From="{x:Null}" Priority="{x:Null}" Reference="{x:Null}" Skip="{x:Null}" TimeoutMS="{x:Null}" To="{x:Null}" Top="{x:Null}" ContinueOnError="False" DisplayName="Get Queue Items New" FilterStrategy="Equals" FolderPath="[in_strOrchestratorQueueFolder]" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="GetQueueItems_3" QueueItemStates="New, InProgress" QueueName="[in_strOrchestratorQueueName]" Result="[enumQueueItems]" />
+          <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[enumQueueItems.Count &lt;&gt; 0]" DisplayName="Enquanto houver items a new" sap:VirtualizedContainerService.HintSize="450,494" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_2">
+            <ui:InterruptibleWhile.Body>
+              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,348" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:DeleteQueueItems TimeoutMS="{x:Null}" ContinueOnError="False" DisplayName="Delete Queue Items" FolderPath="[in_strOrchestratorQueueFolder]" sap:VirtualizedContainerService.HintSize="382,122" sap2010:WorkflowViewState.IdRef="DeleteQueueItems_2" QueueItems="[enumQueueItems]" />
+                <ui:GetQueueItems Duration="{x:Null}" From="{x:Null}" Priority="{x:Null}" Reference="{x:Null}" Skip="{x:Null}" TimeoutMS="{x:Null}" To="{x:Null}" Top="{x:Null}" ContinueOnError="False" DisplayName="Get Queue Items New" FilterStrategy="Equals" FolderPath="[in_strOrchestratorQueueFolder]" sap:VirtualizedContainerService.HintSize="382,166" sap2010:WorkflowViewState.IdRef="GetQueueItems_5" QueueItemStates="New, InProgress" QueueName="[in_strOrchestratorQueueName]" Result="[enumQueueItems]" />
+              </Sequence>
+            </ui:InterruptibleWhile.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InterruptibleWhile>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,164" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;Queue no longer has items to process&quot;]" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_13">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <TryCatch sap2010:Annotation.AnnotationText="Bulk add queue item com reference = NIF para controlo de qualidade e análise de erros. Ajustar caso seja necessário unique reference ou outro valor de controlo" DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="518,1088" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence sap:VirtualizedContainerService.HintSize="416,780" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Reference" DataTable="[dtInput]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="382,218" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:AddDataColumn>
+          <ui:InvokeCode ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Insere o valor do NIF na coluna Reference" Code="dtInput.AsEnumerable().ToList().ForEach(Sub(row) row(&quot;Reference&quot;) = row(&quot;N_Contribuinte&quot;).ToString)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="382,228" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+            <ui:InvokeCode.Arguments>
+              <InOutArgument x:TypeArguments="sd1:DataTable" x:Key="dtInput">[dtInput]</InOutArgument>
+            </ui:InvokeCode.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeCode>
+          <ui:BulkAddQueueItems TimeoutMS="{x:Null}" DisplayName="Bulk Add Queue Items" FolderPath="[in_strOrchestratorQueueFolder]" sap:VirtualizedContainerService.HintSize="382,226" sap2010:WorkflowViewState.IdRef="BulkAddQueueItems_1" QueueItemsDataTable="[dtInput]" QueueName="[in_strOrchestratorQueueName]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:BulkAddQueueItems>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Items adicionados com sucesso&quot;]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:LogMessage>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="420,22" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Throw Exception="[new Exception(&quot;Não foi possível adicionar items à fila de trabalho&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_2" />
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>
